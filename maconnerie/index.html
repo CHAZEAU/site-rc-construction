@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Prix de vos travaux de maçonnerie</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tous travaux de maçonnerie en Vaucluse, Luberon et Hautes-Alpes : estimez le prix, puis demandez un devis à RC Construction.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11202b);--ink:light-dark(#17242e,#eef4f8);--soft:light-dark(#4a5a66,#b3c3ce);--sky:light-dark(#a5d6f2,#16384d);--line:light-dark(#b9c8d2,#3c5464);--tile:#b5441f;--field:light-dark(#fff,#0d1a23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2{line-height:1.08;margin:0 0 14px;font-weight:800;text-wrap:balance}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{margin:0 0 4px;font-size:19px}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:2px solid var(--tile);border-radius:6px;background:var(--tile);color:#fff;font:700 17px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+header{background:var(--sky);padding:0 max(5vw,16px)}header .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;padding:12px 0}
+header b{font-size:20px;font-weight:800}header a{font-weight:700;padding:10px 0}
+.hero{background:var(--sky);padding-top:18px}
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.sim svg{display:block;width:100%;height:auto}
+.price{background:var(--bg);border-radius:10px;padding:18px 20px}
+.price output{display:block;font-size:clamp(25px,3.4vw,36px);font-weight:800;line-height:1.15}
+.price small{display:block;font-size:15px;color:var(--soft);margin-top:6px}
+fieldset{border:0;padding:0;margin:0 0 18px}legend,.lab{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{position:relative;flex:1 1 auto}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:grid;place-items:center;min-height:46px;padding:8px 14px;border:2px solid var(--ink);border-radius:6px;font-size:16px;line-height:1.2;text-align:center}
+.opts input:checked+span{background:var(--ink);color:var(--bg);font-weight:700}
+.opts input:focus-visible+span{outline:3px solid var(--tile);outline-offset:2px}
+.row{display:flex;gap:14px;align-items:center}input[type=range]{flex:1;height:44px;accent-color:var(--tile)}
+.row input[type=number]{width:96px}
+input[type=number],input[type=text],input[type=tel],select,textarea{font:16px Archivo,Arial,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:6px;min-height:48px;padding:10px 12px;width:100%}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:8px 0}.chk input{width:22px;height:22px;flex:none;margin:2px 0;accent-color:var(--tile)}
+[hidden]{display:none!important}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+<header><div class="in"><a href="/"><b>RC Construction</b></a><a href="tel:+33613789754">06 13 78 97 54</a></div></header>
+<main>
+<section class="band hero"><div class="in">
+<h1>Tous travaux de maçonnerie</h1>
+<p>Une fourchette de prix tout de suite, puis un devis précis après visite. Vaucluse, Luberon et Hautes-Alpes.</p>
+<div class="sim">
+<div>
+<svg id="house" viewBox="0 0 660 330" role="img" aria-label="Maison dessinée où apparaissent les travaux choisis"></svg>
+<div class="price" aria-live="polite"><output id="prix"></output><small id="detail"></small></div>
+</div>
+<div>
+<fieldset><legend>Vos travaux</legend><div class="opts">
+<label><input type="radio" name="w" id="m1" value="facade" checked><span>Enduit de façade</span></label>
+<label><input type="radio" name="w" id="m2" value="ite"><span>Isolation extérieure</span></label>
+<label><input type="radio" name="w" id="m3" value="dalle"><span>Dalle, terrasse béton</span></label>
+<label><input type="radio" name="w" id="m4" value="mur"><span>Mur en parpaings</span></label>
+<label><input type="radio" name="w" id="m5" value="ouverture"><span>Ouvrir un mur</span></label>
+<label><input type="radio" name="w" id="m6" value="gros"><span>Fondations, gros œuvre</span></label>
+<label><input type="radio" name="w" id="m7" value="autre"><span>Autre maçonnerie</span></label></div></fieldset>
+<div id="dims">
+<label class="lab" for="surf" id="surflab"></label>
+<div class="row" style="margin-bottom:18px"><input type="range" id="surfr" min="5" max="300" step="5" value="100" aria-label="Surface, curseur"><input type="number" id="surf" min="5" max="2000" value="100" inputmode="numeric"></div></div>
+<a class="btn" href="#devis" style="width:100%;margin-top:8px">Demander un devis</a>
+</div></div></div></section>
+
+<style>
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 20px}.wide{grid-column:1/-1}.form label.lab{margin-bottom:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}#msg{font-weight:700;margin:12px 0 0}.note{font-size:15px;color:var(--soft)}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}.acts .btn{width:100%}}
+</style>
+<section class="band" id="devis"><div class="in" style="max-width:820px">
+<h2>Demandez votre devis</h2>
+<p>Votre estimation est ajoutée au message. Il s'ouvre sur votre téléphone, prêt à partir : vous pouvez y joindre des photos du chantier.</p>
+<form class="form" id="f" novalidate>
+<div><label class="lab" for="nom">Nom</label><input type="text" id="nom" autocomplete="name"></div>
+<div><label class="lab" for="tel">Téléphone</label><input type="tel" id="tel" autocomplete="tel"></div>
+<div><label class="lab" for="commune">Commune du chantier</label><input type="text" id="commune" autocomplete="address-level2"></div>
+<div><label class="lab" for="delai">Quand ?</label><select id="delai"><option>Dès que possible</option><option>Dans les 3 mois</option><option>Dans l'année</option><option>Je me renseigne</option></select></div>
+<div class="wide"><label class="lab" for="info">Précisions (facultatif)</label><textarea id="info" rows="3" placeholder="Nature des travaux, accès, fissures visibles…"></textarea></div>
+<label class="chk wide"><input type="checkbox" id="part"><span>Si RC Construction ne peut pas intervenir, j'accepte que ma demande et mes coordonnées soient transmises à un artisan partenaire. Facultatif.</span></label>
+<div class="wide"><div class="acts"><a class="btn" id="sms" href="sms:+33613789754">Préparer le SMS</a><a class="btn alt" id="wa" href="https://wa.me/33613789754" target="_blank" rel="noopener">Ouvrir WhatsApp</a><button class="btn alt" type="button" id="copy">Copier le message</button></div>
+<p id="msg" role="status"></p>
+<p class="note" style="margin-top:12px">Cette page n'enregistre rien. Vos coordonnées servent à traiter votre demande, une fois le message envoyé au 06 13 78 97 54.</p></div>
+</form></div></section>
+
+<style>
+.dark{background:var(--tile);color:#fff}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.three p{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}.two ul{margin:0;padding-left:20px}.two li{margin-bottom:8px}
+footer{background:light-dark(#17242e,#0a141b);color:#eef4f8;font-size:15px}footer p{margin:0 0 6px;max-width:none}
+@media(max-width:700px){.three,.two{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<section class="band dark"><div class="in"><h2>De l'estimation au chantier</h2><div class="three">
+<div><h3>Vous envoyez la demande</h3><p>Travaux, surface, commune et photos si vous en avez.</p></div>
+<div><h3>Nous voyons le chantier</h3><p>État des murs, nature du sol, accès et évacuation des gravats.</p></div>
+<div><h3>Vous recevez un devis écrit</h3><p>Le détail des postes et le prix ferme, avant tout engagement.</p></div></div></div></section>
+<section class="band"><div class="in two">
+<div><h2>Ce que nous réalisons</h2><ul><li>Murs en parpaings, briques, pierre ou béton armé</li><li>Fondations, dalles et chapes</li><li>Enduits et ravalement de façade</li><li>Isolation par l'extérieur sous enduit</li><li>Ouvertures dans les murs et reprises en sous-œuvre</li><li>Réfection des souches de cheminée</li></ul></div>
+<div><h2>Ce que vaut l'estimation</h2><p>C'est un ordre de grandeur TTC, fourniture et pose, calculé avec des prix moyens constatés en France en 2026. Ce n'est pas un devis.</p><p>L'accès, l'échafaudage, le terrassement, les fondations et l'état du support peuvent faire sortir le prix de la fourchette.</p></div></div></section>
+</main>
+<footer class="band"><div class="in"><p><b>RC Construction</b>, SAS au capital de 10 000 € · Maçonnerie, façades, isolation par l'extérieur</p><p>Siège : 60 rue François Ier, 75008 Paris · Dépôt : route de Grenoble, 05300 Laragne-Montéglin</p><p>RCS Paris 994 041 820 · SIRET 994 041 820 00014 · TVA FR55 994041820 · 06 13 78 97 54</p><p>Assurance décennale et RC professionnelle : MIC Insurance Company, 29 rue de Bassano, 75008 Paris, contrat LUNS2601056. Couvre la France métropolitaine, la Guadeloupe, la Martinique, la Guyane, la Réunion, Saint-Martin et Saint-Barthélemy.</p><p>Responsable de la publication : Sébastien Chazeau</p></div></footer>
+
+<script>
+{
+// [bas, haut] en € TTC par m², fourni posé : prix moyens constatés en France, 2026.
+const PRIX={facade:[50,90],ite:[130,215],dalle:[110,160],mur:[55,100]};
+const SURF={facade:'Surface de façade, en m²',ite:'Surface de façade, en m²',dalle:'Surface de la dalle, en m²',mur:'Surface du mur (longueur × hauteur), en m²'};
+const NOM={facade:'Enduit de façade',ite:"Isolation par l'extérieur sous enduit",dalle:'Dalle ou terrasse béton',mur:'Mur en parpaings',ouverture:'Ouverture dans un mur',gros:'Fondations, gros œuvre',autre:'Autres travaux de maçonnerie'};
+const POURQUOI={ouverture:"Une ouverture se chiffre sur place : il faut d'abord voir ce que le mur porte.",gros:'Le prix dépend du sol, des plans et de la structure.',autre:'Décrivez vos travaux dans la demande, nous les chiffrons sur place.'};
+const TEL='33613789754',$=i=>document.getElementById(i),pick=n=>document.querySelector(`[name=${n}]:checked`).value;
+const eur=n=>(Math.round(n/100)*100).toLocaleString('fr-FR')+' €';
+let est={};
+function calc(){
+  const w=pick('w'),r=PRIX[w],m2=Math.min(2000,Math.max(0,+$('surf').value||0));
+  $('dims').hidden=!r;if(r)$('surflab').textContent=SURF[w];
+  est={w,m2,r:r&&m2>=5?r:null};
+  if(!r){$('prix').textContent='Prix après visite';$('detail').textContent=POURQUOI[w]}
+  else if(m2<5){$('prix').textContent='Indiquez la surface';$('detail').textContent='5 m² minimum.'}
+  else{$('prix').textContent=`${eur(r[0]*m2)} à ${eur(r[1]*m2)}`;$('detail').textContent=`TTC, pour ${m2} m², soit ${r[0]} à ${r[1]} € par m².${w==='mur'?' Hors fondations et enduit.':''} Estimation indicative.`}
+  draw(w);link();
+}
+function blocs(x,y,c,n){let g='';for(let j=0;j<n;j++)for(let i=0;i<c;i++)g+=`<path d="M${x+i*30+(j%2?15:0)} ${y+j*16}h28v14h-28z" fill="${(i+j)%3?'#a9b0b3':'#bcc3c6'}"/>`;return g}
+function draw(w){
+  const wall=w==='facade'?'#f6e3b8':'#dcc08a';let g='';
+  if(w==='facade')g='<path d="M250 160H470V296H250z" fill="#c9a771"/><path d="M250 160H372q-14 30 4 62t-6 74H250z" fill="#fff0cb"/><path d="M372 214l44 -16 5 13 -44 16z" fill="#5b6a73"/><path d="M416 200l30 -10 4 9 -30 11z" fill="#b5441f"/>';
+  if(w==='ite')g='<path d="M250 160H330V296H250z" fill="#9aa1a4"/><path d="M330 160H400V296H330z" fill="#f4f6f7"/><path d="M330 194h70M330 228h70M330 262h70M365 160v34M365 228v34" stroke="#b9c3c9" stroke-width="3"/><path d="M400 160H470V296H400z" fill="#fff0cb"/>';
+  if(w==='dalle')g='<path d="M470 296H640L660 322H452z" fill="#c3c9cc"/><path d="M452 322H660V330H452z" fill="#8e979c"/><path d="M500 296l-10 26M545 296l0 26M590 296l12 26M463 308H650" stroke="#a6aeb2" stroke-width="2"/>';
+  if(w==='mur')g=blocs(482,216,5,5)+'<path d="M482 296h170v8H482z" fill="#8e979c"/>';
+  if(w==='ouverture')g='<path d="M300 196H424V296H300z" fill="#2c4250"/><path d="M288 184H436V197H288z" fill="#b5441f"/><path d="M314 197v99M410 197v99" stroke="#d99a3a" stroke-width="7"/>';
+  if(w==='gros')g=blocs(482,232,5,4)+'<path d="M474 296H660V312H474z" fill="#8e979c"/>'+[500,540,580,620].map(x=>`<path d="M${x} 232v-34" stroke="#7d3b22" stroke-width="4"/>`).join('');
+  if(w==='autre')g='<path d="M392 62h44v58h-44z" fill="#c98f68"/><path d="M392 80h44M392 98h44M414 62v18M404 80v18M424 98v18" stroke="#93532f" stroke-width="2"/><path d="M386 54h56v10h-56z" fill="#8e979c"/>';
+  const fen=w==='ouverture'?[]:w==='facade'||w==='ite'?[]:[290,390];
+  $('house').innerHTML=`<circle cx="585" cy="48" r="26" fill="#ffe08a"/><path d="M0 250Q120 165 260 215T660 190V330H0z" fill="#7fa3a0"/><path d="M0 296H660V330H0z" fill="#c9b275"/>
+  <path d="M90 160L170 98 250 160V296H90z" fill="#f3dfb4"/><path d="M250 160H470V296H250z" fill="${wall}"/>
+  <path d="M146 216h50v80h-50z" fill="#4f7f94"/><path d="M171 216v80" stroke="#365f72" stroke-width="3"/>
+  ${fen.map(x=>`<path d="M${x} 196h40v46h-40z" fill="#2c4250"/><path d="M${x-17} 196h16v46h-16zM${x+41} 196h16v46h-16z" fill="#4f7f94"/>`).join('')}
+  <path d="M170 92H410L486 166H250z" fill="#b5441f"/><path d="M76 166L170 92 250 166" fill="none" stroke="#93351a" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>${g}`;
+}
+function text(){
+  const v=i=>$(i).value.trim(),o=['Bonjour, je souhaite un devis de maçonnerie.',`Travaux : ${NOM[est.w]}`];
+  if(est.r)o.push(`Surface : environ ${est.m2} m²`,`Estimation du site : ${eur(est.r[0]*est.m2)} à ${eur(est.r[1]*est.m2)} TTC`);
+  o.push(`Commune : ${v('commune')}`,`Délai : ${v('delai')}`,`Nom : ${v('nom')}`,`Tél. : ${v('tel')}`);
+  if(v('info'))o.push(`Précisions : ${v('info')}`);
+  o.push(`Transmission à un artisan partenaire : ${$('part').checked?'acceptée':'non'}`);
+  return o.join('\n');
+}
+function link(){const e=encodeURIComponent(text());$('sms').href=`sms:+${TEL}?&body=${e}`;$('wa').href=`https://wa.me/${TEL}?text=${e}`}
+function ok(e){
+  const bad=[['nom','votre nom'],['tel','un numéro de téléphone valide'],['commune','la commune']].find(([i])=>i==='tel'?$(i).value.replace(/\D/g,'').length<10:!$(i).value.trim());
+  if(bad){e.preventDefault();$('msg').textContent=`Indiquez ${bad[1]}.`;$(bad[0]).focus();return false}
+  link();return true;
+}
+for(const i of['sms','wa'])$(i).addEventListener('click',e=>{if(ok(e))$('msg').textContent="Appuyez sur Envoyer dans l'application pour transmettre la demande. Rien ne s'ouvre ? Copiez le message ou appelez le 06 13 78 97 54."});
+$('copy').addEventListener('click',async e=>{if(!ok(e))return;try{await navigator.clipboard.writeText(text());$('msg').textContent='Message copié. Envoyez-le au 06 13 78 97 54.'}catch{$('msg').textContent='Copie impossible ici. Appelez le 06 13 78 97 54.'}});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('surfr').addEventListener('input',()=>{$('surf').value=$('surfr').value});
+$('surf').addEventListener('input',()=>{$('surfr').value=$('surf').value});
+document.addEventListener('input',calc);document.addEventListener('change',calc);
+calc();
+}
+</script>
+</body></html>
